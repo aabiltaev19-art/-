@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение 💌</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9eb5);
+    padding: 40px 15px;
+}
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 35px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(6px);
+    animation: fadeIn 1s ease-out;
+}
+
+h1 {
+    color: #ff4e8a;
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin: 12px 0;
+    letter-spacing: 1px;
+}
+
+p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.card img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin-top: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card img:active {
+    transform: scale(0.97);
+}
+
+.countdown {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f5;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff4e8a;
+}
+
+button {
+    margin-top: 25px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    background: #ff4e8a;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 78, 138, 0.3);
+    width: 100%;
+}
+
+button:active {
+    transform: scale(0.95);
+    background: #e63e79;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Сердечки */
+.heart {
+    position: fixed;
+    top: -50px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Приглашение 💌</h1>
+    <div class="name">ШЫРАЙЛЫМ</div>
+
+    <p>
+        Я хочу провести этот особенный вечер с тобой.<br><br>
+        Ты пойдёшь со мной на свидание 14 февраля?
+    </p>
+
+    <p>
+        Место, куда мы пойдём.<br>
+        Чтобы посмотреть — нажми на картинку:
+    </p>
+
+    <a href="https://go.2gis.com/SDc2K" target="_blank">
+        <img src="https://i.pinimg.com/originals/5d/a3/60/5da360c98b9af0ad709fe18606992229.jpg" alt="Место">
+    </a>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="openWhatsApp()">Ответить в WhatsApp 💖</button>
+</div>
+
+<script>
+// Обратный отсчёт
+function updateCountdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+    let target = new Date(year, 1, 14, 0, 0, 0);
+
+    if (now > target) {
+        target = new Date(year + 1, 1, 14, 0, 0, 0);
+    }
+
+    const diff = target - now;
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `До 14 февраля осталось:<br>${d}д ${h}ч ${m}м ${s}с`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Сердечки
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    const types = ["❤️", "💖", "💕", "✨"];
+    heart.innerHTML = types[Math.floor(Math.random() * types.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 500);
+
+// WhatsApp
+function openWhatsApp() {
+    const phone = "77777341172";
+    const text = "Это очень мило. Я согласна на 14 февраля 😌✨";
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
